@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduler Pro | Advanced Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar: Configuration and Inputs -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">CPU</div>
+                <h1>Scheduler<span>Pro</span></h1>
+            </div>
+
+            <section class="config-section">
+                <h3>Algorithm</h3>
+                <div class="select-wrapper">
+                    <select id="algo-select">
+                        <option value="fcfs">FCFS (First Come First Serve)</option>
+                        <option value="sjf">SJF (Non-preemptive)</option>
+                        <option value="srtf">SRTF (Preemptive)</option>
+                        <option value="rr">Round Robin</option>
+                        <option value="priority">Priority (Non-preemptive)</option>
+                        <option value="priority-p">Priority (Preemptive)</option>
+                    </select>
+                </div>
+                
+                <div id="rr-quantum-group" class="input-group hidden">
+                    <label for="quantum">Time Quantum</label>
+                    <input type="number" id="quantum" value="2" min="1">
+                </div>
+            </section>
+
+            <section class="process-section">
+                <div class="section-header">
+                    <h3>Processes</h3>
+                    <button id="add-process-btn" class="btn-icon" title="Add Process">+</button>
+                </div>
+                <div id="process-list" class="process-list">
+                    <!-- Process rows will be added here dynamically -->
+                </div>
+            </section>
+
+            <div class="actions">
+                <button id="run-btn" class="btn-primary">Run Simulation</button>
+                <button id="reset-btn" class="btn-secondary">Reset</button>
+            </div>
+        </aside>
+
+        <!-- Main Content: Visualization and Results -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="stat-card">
+                    <span class="stat-label">Avg. Waiting Time</span>
+                    <span id="avg-wt" class="stat-value">0.00</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Avg. Turnaround Time</span>
+                    <span id="avg-tat" class="stat-value">0.00</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">CPU Utilization</span>
+                    <span id="cpu-util" class="stat-value">0%</span>
+                </div>
+            </header>
+
+            <section class="visualization-section">
+                <div class="section-header">
+                    <h2>Gantt Chart</h2>
+                    <div id="timeline-labels" class="timeline-labels"></div>
+                </div>
+                <div class="gantt-container">
+                    <div id="gantt-chart" class="gantt-chart">
+                        <!-- Gantt blocks will be added here -->
+                        <div class="empty-state">Add processes and click Run to visualize</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-section">
+                <h2>Performance Metrics</h2>
+                <div class="table-container">
+                    <table id="result-table">
+                        <thead>
+                            <tr>
+                                <th>Process</th>
+                                <th>Arrival</th>
+                                <th>Burst</th>
+                                <th>Priority</th>
+                                <th>Finish</th>
+                                <th>TAT</th>
+                                <th>WT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Results will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="algorithms.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
